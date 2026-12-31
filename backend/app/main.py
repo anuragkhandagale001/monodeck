@@ -213,7 +213,7 @@ app = FastAPI(title="MP3 Lyrics Mini App API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_origins=["https://monodeck-psi.vercel.app","http://127.0.0.1:5173", "http://localhost:5173"],
     allow_origin_regex=r"https://.*\.trycloudflare\.com",
     allow_credentials=True,
     allow_methods=["*"],
