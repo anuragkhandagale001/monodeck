@@ -1,0 +1,7 @@
+python -m venv venv
+
+source venv/bin/activate
+
+(.venv) PS C:\dev\lyric-miniapp\backend>
+
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000

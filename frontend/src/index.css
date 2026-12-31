@@ -1,0 +1,201 @@
+/* Outer shell cleanup (desktop, mobile, and Telegram Mini App) */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  width: 100%;
+  background-color: #070a0f;
+  color: #e6ebf3;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  border-radius: 0;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Lock outer document scrollbar only on lg+ when matched */
+html.lg-locked,
+html.lg-locked body,
+html.lg-locked #root {
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.app-shell,
+.monodeck-shell {
+  min-height: 100dvh;
+  width: 100%;
+  background: #070a0f;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  border-radius: 0;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+@media (min-width: 1024px) {
+  .app-shell,
+  .monodeck-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+}
+
+/* Fixed-center lyrics viewports (sidebar rail, inline preview, expanded modal) */
+.lyrics-viewport {
+  position: relative;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.38) 12%,
+    #000 28%,
+    #000 72%,
+    rgba(0, 0, 0, 0.38) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.38) 12%,
+    #000 28%,
+    #000 72%,
+    rgba(0, 0, 0, 0.38) 88%,
+    transparent 100%
+  );
+}
+
+.lyrics-viewport.is-modal {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.32) 14%,
+    #000 32%,
+    #000 68%,
+    rgba(0, 0, 0, 0.32) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.32) 14%,
+    #000 32%,
+    #000 68%,
+    rgba(0, 0, 0, 0.32) 86%,
+    transparent 100%
+  );
+}
+
+.lyrics-track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lyrics-track.is-instant {
+  transition: none !important;
+}
+
+.lyric-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  flex-shrink: 0;
+  margin: 4px 0;
+  padding: 8px 12px;
+  color: #e2e8f0;
+  line-height: 1.38;
+  font-size: clamp(14px, 2vw, 16px);
+  font-weight: 400;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  cursor: pointer;
+  overflow-anchor: none;
+  opacity: 0.55;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lyric-line.is-past {
+  color: #cbd5e1;
+  font-weight: 400;
+  opacity: 0.48;
+}
+
+.lyric-line.is-upcoming {
+  color: #e2e8f0;
+  font-weight: 400;
+  opacity: 0.62;
+}
+
+.lyric-line.is-active {
+  color: #ffffff;
+  font-weight: 700;
+  opacity: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  will-change: opacity;
+}
+
+.lyric-line.is-modal {
+  min-height: 56px;
+  margin: 8px 0;
+  padding: 12px 18px;
+  line-height: 1.46;
+  font-size: clamp(18px, 3vw, 24px);
+}
+
+.lyric-line-text {
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.lyric-cue {
+  flex-shrink: 0;
+  font-size: 0.78em;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.lyrics-manual-badge {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 4;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(11, 14, 20, 0.88);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}

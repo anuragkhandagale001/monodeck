@@ -1,0 +1,12 @@
+{
+  "id": "/",
+  "name": "MonoDeck",
+  "short_name": "MonoDeck",
+  "description": "Personal dark-themed vinyl audio player with synced LRC lyrics.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070a0f",
+  "theme_color": "#070a0f"
+}
